@@ -7,13 +7,57 @@
 </p>
 
 <p align="center">
+  <a href="#jamfdeck-the-widgets-from-the-session">JamfDeck</a> ·
   <a href="#set-up-jamf-cli">Set up</a> ·
   <a href="#commands-from-the-session">Commands</a> ·
   <a href="#build-your-own-widget">Build a widget</a> ·
-  <a href="#jamfdeck-the-widgets-from-the-session">JamfDeck</a> ·
   <a href="#troubleshooting">Troubleshooting</a> ·
   <a href="../README.md">← Back to the session page</a>
 </p>
+
+## JamfDeck: the widgets from the session
+
+<p align="center"><img width="860" alt="Six JamfDeck widgets on a desktop, showing sample data" src="../Images/jamfdeck-preview.png"></p>
+<p align="center"><sub>Sample data, not a real fleet.</sub></p>
+
+| Widget | jamf-cli command | Refresh |
+|---|---|---|
+| [Jamf Pro fleet](JamfDeck.widget/fleet.jsx) | `pro overview` | 10 min |
+| [macOS versions](JamfDeck.widget/os.jsx) | `pro report inventory-summary` | 30 min |
+| [Security posture](JamfDeck.widget/security.jsx) | `pro report security` | 30 min |
+| [Check-in health](JamfDeck.widget/checkin.jsx) | `pro report device-compliance` | 15 min |
+| [Patch radar](JamfDeck.widget/patch.jsx) | `pro report patch-status` | 1 h |
+| [Deployment health](JamfDeck.widget/health.jsx) | `pro report profile-status`, `app-status`, `policy-status`, `update-status` | 20 min |
+
+### Install
+
+First [set up jamf-cli](#set-up-jamf-cli) and [install Übersicht](#build-your-own-widget) (step 1), then:
+
+```bash
+git clone https://github.com/joshikavan92/JNLMUMBAI2026.git
+bash JNLMUMBAI2026/jamf-cli/JamfDeck.widget/install.sh
+```
+
+### How it fits together
+
+| File | Purpose |
+|---|---|
+| [`bin/jamf.sh`](JamfDeck.widget/bin/jamf.sh) | Runs jamf-cli for every widget and saves the last good result |
+| [`lib/theme.jsx`](JamfDeck.widget/lib/theme.jsx) | Shared colours, card style, rings and bars |
+| [`config.sh`](JamfDeck.widget/config.sh) | Which jamf-cli profile to use |
+| `*.jsx` | One file per widget |
+
+If Jamf Pro can't be reached, the widgets show the last good result marked "offline — cached". That copy is stored on
+your Mac in `~/Library/Caches/JamfDeck` and can include device names and serial numbers.
+
+### Customise
+
+The installed files are in `~/Library/Application Support/Übersicht/widgets/JamfDeck.widget`.
+
+- **Use another tenant:** set `JAMF_PROFILE` in `config.sh`. `jamf-cli config list` shows your profiles.
+- **Move a widget:** change `card("top: …; left: …;")` near the top of its `.jsx` file.
+- **Remove a widget:** delete its `.jsx` file.
+- **Change the colours:** edit `lib/theme.jsx`.
 
 ## Set up jamf-cli
 
@@ -161,50 +205,6 @@ jamf-cli pro report patch-status -o json
 - Every refresh calls your Jamf Pro server. 10 to 60 minutes is plenty for fleet data.
 - Never put a client secret in a widget file. jamf-cli reads it from the Keychain.
 - Use only reporting commands in widgets, because they run unattended.
-
-## JamfDeck: the widgets from the session
-
-<p align="center"><img width="860" alt="Six JamfDeck widgets on a desktop, showing sample data" src="../Images/jamfdeck-preview.png"></p>
-<p align="center"><sub>Sample data, not a real fleet.</sub></p>
-
-| Widget | jamf-cli command | Refresh |
-|---|---|---|
-| [Jamf Pro fleet](JamfDeck.widget/fleet.jsx) | `pro overview` | 10 min |
-| [macOS versions](JamfDeck.widget/os.jsx) | `pro report inventory-summary` | 30 min |
-| [Security posture](JamfDeck.widget/security.jsx) | `pro report security` | 30 min |
-| [Check-in health](JamfDeck.widget/checkin.jsx) | `pro report device-compliance` | 15 min |
-| [Patch radar](JamfDeck.widget/patch.jsx) | `pro report patch-status` | 1 h |
-| [Deployment health](JamfDeck.widget/health.jsx) | `pro report profile-status`, `app-status`, `policy-status`, `update-status` | 20 min |
-
-### Install
-
-Set up jamf-cli and Übersicht as shown above, then:
-
-```bash
-git clone https://github.com/joshikavan92/JNLMUMBAI2026.git
-bash JNLMUMBAI2026/jamf-cli/JamfDeck.widget/install.sh
-```
-
-### How it fits together
-
-| File | Purpose |
-|---|---|
-| [`bin/jamf.sh`](JamfDeck.widget/bin/jamf.sh) | Runs jamf-cli for every widget and saves the last good result |
-| [`lib/theme.jsx`](JamfDeck.widget/lib/theme.jsx) | Shared colours, card style, rings and bars |
-| [`config.sh`](JamfDeck.widget/config.sh) | Which jamf-cli profile to use |
-| `*.jsx` | One file per widget |
-
-If Jamf Pro can't be reached, the widgets show the last good result marked "offline — cached". That copy is stored on
-your Mac in `~/Library/Caches/JamfDeck` and can include device names and serial numbers.
-
-### Customise
-
-The installed files are in `~/Library/Application Support/Übersicht/widgets/JamfDeck.widget`.
-
-- **Use another tenant:** set `JAMF_PROFILE` in `config.sh`. `jamf-cli config list` shows your profiles.
-- **Move a widget:** change `card("top: …; left: …;")` near the top of its `.jsx` file.
-- **Remove a widget:** delete its `.jsx` file.
-- **Change the colours:** edit `lib/theme.jsx`.
 
 ## Troubleshooting
 
