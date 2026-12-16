@@ -18,6 +18,7 @@
   <a href="#jex--jamf-extender">JEX</a> ·
   <a href="#blueshift">Blueshift</a> ·
   <a href="#jamf-cli">jamf-cli</a> ·
+  <a href="#appsettingsutility">AppSettingsUtility</a> ·
   <a href="#speakers">Speakers</a>
 </p>
 
@@ -104,6 +105,13 @@ report_dir="$(mktemp -d)" && jamf-cli dashboard --out-file "$report_dir/Jamf-Fle
 
 **➡️ [Set up jamf-cli and build your own desktop widgets](jamf-cli/README.md)**: a step-by-step guide using
 jamf-cli and Übersicht, with the widgets shown in the session.
+
+<h4 id="appsettingsutility">🔎 AppSettingsUtility</h4>
+
+**[AppSettingsUtility on GitHub](https://github.com/cantscript/AppSettingsUtility)**: Anthony Darlow's interactive
+macOS shell script for finding the app and binary identifiers used when building Apple's
+[`com.apple.configuration.app.settings`](https://developer.apple.com/documentation/devicemanagement/appsettings)
+declaration. Look up Bundle IDs from the App Store, inspect locally installed Mac apps, and export the results to CSV.
 
 #### 🧪 Jamf Concepts
 
