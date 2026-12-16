@@ -17,6 +17,7 @@
   <a href="#ddm-explorer">DDM Explorer</a> ·
   <a href="#jex--jamf-extender">JEX</a> ·
   <a href="#blueshift">Blueshift</a> ·
+  <a href="#jamf-cli">jamf-cli</a> ·
   <a href="#speakers">Speakers</a>
 </p>
 
@@ -75,7 +76,34 @@
       you migrate them.
     </td>
   </tr>
+  <tr>
+    <td width="110" align="center"><img width="88" alt="jamf-cli" src="Images/icons/jamf-cli.png"></td>
+    <td valign="middle">
+      <h3 id="jamf-cli"><a href="https://github.com/Jamf-Concepts/jamf-cli">jamf-cli</a></h3>
+      Command line tool for Jamf Pro, Protect, School and the Jamf Platform: fleet overviews, security
+      reports and single-device lookups from Terminal.
+    </td>
+  </tr>
 </table>
+
+#### ⌨️ jamf-cli: commands from the session
+
+```bash
+# See the whole instance
+jamf-cli pro overview
+
+# Check fleet security
+jamf-cli pro report security -o table
+
+# Look at one Mac by serial number
+jamf-cli pro device YOUR_SERIAL
+
+# Create an HTML fleet report and open it
+report_dir="$(mktemp -d)" && jamf-cli dashboard --out-file "$report_dir/Jamf-Fleet.html" && open "$report_dir/Jamf-Fleet.html"
+```
+
+**➡️ [Set up jamf-cli and build your own desktop widgets](jamf-cli/README.md)**: a step-by-step guide using
+jamf-cli and Übersicht, with the widgets shown in the session.
 
 #### 🧪 Jamf Concepts
 
